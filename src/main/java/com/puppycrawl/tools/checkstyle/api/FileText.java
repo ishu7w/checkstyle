@@ -293,10 +293,8 @@ public final class FileText {
                 lineBreakPositions[lineNo] = matcher.end();
                 lineNo++;
             }
-            if (lineNo < lineBreakPositions.length) {
-                lineBreakPositions[lineNo] = fullText.length();
-            }
-            lineBreaks = lineBreakPositions;
+            lineBreaks = lineNo == lineBreakPositions.length
+                    ? lineBreakPositions : Arrays.copyOf(lineBreakPositions, lineNo);
         }
         return lineBreaks;
     }

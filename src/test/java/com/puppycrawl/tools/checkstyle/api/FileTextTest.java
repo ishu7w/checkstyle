@@ -171,7 +171,24 @@ public class FileTextTest extends AbstractPathTestSupport {
 
         assertWithMessage("Invalid line breaks")
                 .that(TestUtil.invokeMethod(fileText2, "findLineBreaks", int[].class))
-                .isEqualTo(new int[] {0, 2, 3});
+                .isEqualTo(new int[] {0, 2});
+    }
+
+    @Test
+    public void testLineColumnAtEndOfFile() {
+        final FileText fileText = new FileText(new File("fileName"), Arrays.asList("1", "2"));
+        final LineColumn withTerminator = fileText.lineColumn(4);
+
+        final FileText unterminated = new FileText(new File("fileName"), Arrays.asList("1", "2"));
+        TestUtil.setInternalState(unterminated, "fullText", "1\n2");
+        final LineColumn withoutTerminator = unterminated.lineColumn(3);
+
+        assertWithMessage("End of file after a line terminator")
+                .that(withTerminator)
+                .isEqualTo(new LineColumn(3, 0));
+        assertWithMessage("End of file without a line terminator")
+                .that(withoutTerminator)
+                .isEqualTo(new LineColumn(2, 1));
     }
 
     /**
